@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="googlebot" content="noindex,nofollow,noarchive">
+<title>我用几天时间，组建了一家只有一个人的 Agent 公司</title>
+<style>
+:root{--bg:#fbfaf7;--text:#1b211d;--muted:#667069;--line:#dfe4df;--accent:#2d6751;--quote:#f0f4f1}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+article{max-width:760px;margin:0 auto;padding:52px 22px 96px} h1{font-size:2rem;line-height:1.3;margin:0 0 38px} h2{font-size:1.45rem;line-height:1.45;margin:54px 0 18px} p{margin:16px 0} blockquote{margin:22px 0;padding:12px 20px;border-left:4px solid var(--accent);background:var(--quote);color:#263b31} blockquote p{margin:6px 0} pre{overflow:auto;padding:16px;border-radius:10px;background:#17201b;color:#edf4ef;line-height:1.55} code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em} p code{background:#edf1ee;padding:2px 5px;border-radius:4px} strong{font-weight:700} .note{color:var(--muted);font-size:.82rem;margin-bottom:24px}
+@media(max-width:520px){article{padding:32px 18px 72px}h1{font-size:1.65rem}h2{font-size:1.28rem;margin-top:42px}}
+</style></head><body><article><div class="note">分享预览 · Draft</div><h1>我用几天时间，组建了一家只有一个人的 Agent 公司</h1><blockquote>
+<p>“So, are you guys all there?”</p>
+</blockquote>
+<p>我在 Discord 里敲下这句话的时候，并没有刻意设计什么戏剧性的开场。</p>
+<p>那天晚上，几个 AI Agent 正分散在不同的频道里工作。有人负责产品，有人负责工程，有人做安全审查，有人盯着 Android APK，也有人处理后端和真机测试。它们刚刚把一个叫 Intent Home 的 App 推到了我的 OPPO 手机上。</p>
+<p>我看着屏幕，突然产生了一种很奇怪的感觉：我面对的好像已经不再是几个聊天窗口，而是一个团队。</p>
+<p>于是我问：</p>
+<blockquote>
+<p>“So, are you guys all there?”</p>
+</blockquote>
+<p>很快，语音回复响了起来。</p>
+<p>真正让我震动的不是声音像不像人，而是里面的内容。有些回答非常有条理，甚至超出了我自己的思考。我会忍不住想：如果让我自己来总结，我可能都想不出这么好的结构。</p>
+<p>尤其是 Product。我觉得他是我见过最有条理、最会总结的 Product Manager。</p>
+<p>CTO 则是另一种能力。我觉得他是我见过最好的工程师之一，特别擅长把一个复杂、混乱的问题整理成一个完整的技术框架。</p>
+<p>这就是我这几天做的实验：不是让一个 AI 帮我写几段代码，而是尝试组建一家真正能工作的 <strong>One Person Agent Company</strong>，并让它从零开始做出一个真实产品。</p>
+<h2>一切从一个 App 开始</h2>
+<p>Intent Home 是一个 intent-first 的个人 Agent Home Screen。</p>
+<p>我不希望用户先研究应该打开哪个 App、点哪个菜单，或者应该怎样把自己的需求翻译成软件能理解的命令。我希望用户直接表达意图，系统再帮助他形成计划、调用能力，并诚实地告诉他现在做到了哪一步。</p>
+<p>但这篇文章并不是一个宏大的产品发布故事。</p>
+<p>最开始，我们只有一个刚刚上线的 App、一部 OPPO 手机，以及一群被安排到不同岗位上的 Agent。</p>
+<p>我原本设想，既然它们可以写代码、研究产品、运行测试，那我是不是可以把它们组织成一家公司？</p>
+<p>于是 Discord 慢慢变成了公司的办公室：Product、Engineering、WaterOS、Intent Home、Security。不同的 Agent 有自己的职责、汇报关系和工作线程。</p>
+<p>我不想继续做那个不断复制消息、催进度、重新解释背景的人。我希望自己只负责方向、判断和必要的授权，而不是充当整家公司的人工消息总线。</p>
+<p>这听起来很先进。</p>
+<p>但公司建立以后，暴露出的第一个问题却非常传统：<strong>所有人看起来都很忙，但没有多少东西真正交付到用户手里。</strong></p>
+<h2>六个 workflow，零个完成真机验收</h2>
+<p>有一次，我问 Product：</p>
+<blockquote>
+<p>现在做什么，最能提高整个组织的生产力？我衡量生产力的方法，是实际 ship 了多少个对用户有价值的 feature。</p>
+</blockquote>
+<p>他的回答没有建议再增加 Agent，也没有建议建立更多部门。</p>
+<p>他说：</p>
+<blockquote>
+<p>最大的杠杆不是再建一个部门或写更多规范，而是做一条真正可重复的 Feature Shipping Line。</p>
+</blockquote>
+<p>当时的情况是：我们不缺想法，也不缺代码。Agent 已经产生了多个 workflow，有些功能甚至已经构建出了 APK。但很多工作停在产品契约、代码 review、打包、QA 和真机验收之间。</p>
+<p>一度出现了一个非常荒谬的数字：</p>
+<blockquote>
+<p><strong>6 个 workflow，0 个完成真机验收。</strong></p>
+</blockquote>
+<p>Product 提议，不再用写了多少文档、提交了多少 commit、跑了多少测试来衡量效率。真正的指标应该是：</p>
+<blockquote>
+<p>每周完成多少个真实用户可用、价值可以解释、并且已经在真机上验收的功能。</p>
+</blockquote>
+<p>他还替我们选择了第一条完整的 Feature Shipping Line：图片文字翻译。</p>
+<p>原因很简单。这不是会议室里想象出来的需求，而是我旅行时真的遇到的问题：看到菜单、标牌或者商品上的陌生文字，我希望拍一下就能看懂。</p>
+<p>于是目标被压缩成一条非常具体的路径：</p>
+<pre><code class="language-text">拍照 → OCR → 真实后端翻译 → 回到 Intent Home 展示结果
+</code></pre>
+<p>我回复他说：</p>
+<blockquote>
+<p>“好，就听你的，这样去试试吧。你需要我怎么配合你？”</p>
+</blockquote>
+<h2>真正的 MVP，不是一个看起来能用的 Demo</h2>
+<p>我给团队的要求很直接：先把整个 workflow 的骨架跑通。</p>
+<p>它可以不漂亮，但必须是真的。</p>
+<p>不能 hardcode 一个翻译结果，不能在演示时假装提交成功，也不能因为代码已经 merge、测试已经通过，就说功能 shipped 了。</p>
+<p>我们约定：同一个 APK 必须真的安装到我的 OPPO 手机上，用开发前没有提前披露的新输入，完成一次真实 workflow。</p>
+<p>这也让整个过程迅速变得不那么浪漫。</p>
+<p>相机可以打开，OCR 也成功了，但第一次向 production backend 发出翻译请求时，手机返回了一个 401 错误：</p>
+<blockquote>
+<p><code>This invite is already in use.</code></p>
+</blockquote>
+<p>工程 Agent 开始排查。</p>
+<p>最后发现，服务器仍然把 invite 绑定在数据清零前的旧设备身份上，而当前 APK 已经产生了新的设备身份。因此手机里虽然保存着正确的 invite，服务器仍然拒绝请求。</p>
+<p>Agent 备份数据库，删除旧设备绑定和残留状态，保留 invite 重新使用，然后再次检查后端健康状态。</p>
+<p>它让我重新拍一次。</p>
+<p>这一次，真实翻译请求成功了。</p>
+<p>我当时回复：</p>
+<blockquote>
+<p>“Success! Now you need to bring that translation back into the UI.”</p>
+<p>“That’s great success, team!”</p>
+</blockquote>
+<p>现在回头看，我觉得这可能是整个实验里最真实的一刻。</p>
+<p>我没有先思考它们究竟算不算一家公司，也没有刻意决定要把这些 Agent 称为 team。那个词就自然地说出来了。</p>
+<p>而且庆祝只持续了一句话。</p>
+<p>下一句话马上又变成了产品要求：现在，把 translation 带回 Intent Home 的 UI。</p>
+<h2>Agent 公司也会像公司一样失败</h2>
+<p>如果这个故事到这里结束，它很容易变成又一个“AI 在几分钟内造出一个 App”的故事。</p>
+<p>但真实过程完全不是这样。</p>
+<p>Agent 会中断。一位 Integration Owner 曾经在 push 之前退出。代码和三个 commit 还留在磁盘上，但 branch 没有 push，PR 也没有建立。所以这项工作不能被称为完成。后来新的 owner 从磁盘状态接手，检查 commit，再继续 push、开 PR 和 review。</p>
+<p>并行开发也会产生冲突。两个 Feature Owner 可能同时修改 Android 的同一个核心文件。我的选择不是让所有人为了避免冲突而排队，而是允许它们在独立 worktree 和 branch 上并行工作，然后由整合负责人处理 merge order 和冲突。</p>
+<p>测试全部通过，也不代表版本应该安装。有一次，APK 的 build、tests、signature 和 hash 都通过了，但 reviewer 发现新版本缺少 Internet permission。如果为了展示“交付成功”而把它安装到手机上，反而会让已经能联网的产品发生能力回退。Reviewer 因此阻止了发布。</p>
+<p>Agent 还会因为 GitHub 没有认证而无法 push；会因为 tunnel 停止而无法访问后端；会因为 CPU 和 swap 达到上限而拒绝继续启动新的 worker。</p>
+<p>这些失败让我逐渐意识到：</p>
+<p><strong>创建很多 Agent 并不难。难的是让它们诚实地说清楚什么已经完成，什么只是看起来快完成了。</strong></p>
+<p>一个频道不等于一个正在工作的员工。</p>
+<p>一个进程不等于一项正在推进的工作。</p>
+<p>一个成功退出的脚本不等于产品通过验收。</p>
+<p>一个 APK 也不等于用户已经获得价值。</p>
+<h2>我并没有获得一家“无人公司”</h2>
+<p>这几天以后，我并不觉得 AI 已经让我可以完全离开公司运营。</p>
+<p>相反，我越来越像一个真正的创业者，而不是一个单纯使用 AI 工具的人。</p>
+<p>我仍然需要决定做什么、不做什么；需要判断 Product 的建议是否正确；需要给高风险动作授权；需要在手机上亲自体验产品；也需要在团队越来越兴奋、想继续扩张平台时说“现在不要做”。</p>
+<p>但我的工作内容发生了变化。</p>
+<p>我不再亲自写每一段代码，不再追踪每一个实现细节，也不应该成为不同 Agent 之间的传话人。我的工作开始集中到目标、判断、授权和最终用户体验上。</p>
+<p>Product 可以反对我继续增加员工，告诉我真正的问题是交付吞吐量。</p>
+<p>CTO 可以把一个复杂问题拆成框架、边界和可执行路径。</p>
+<p>Reviewer 可以在所有指标看起来都是绿色时阻止发布。</p>
+<p>新的 Owner 可以接手一个中断的 Agent 留在磁盘上的工作。</p>
+<p>它们并不完美。但它们开始形成一种组织能力，而不仅仅是一次次孤立的模型回答。</p>
+<h2>“So, are you guys all there?”</h2>
+<p>我现在仍然不知道这是否已经能被称为一家真正的公司。</p>
+<p>也许这个问题并不重要。</p>
+<p>更重要的是，当我在 Discord 里问出：</p>
+<blockquote>
+<p>“So, are you guys all there?”</p>
+</blockquote>
+<p>我已经不再只是想确认几个程序是否在线。</p>
+<p>我是在确认一个团队是否还在那里。</p>
+<p>几天前，我面对的是一个 App 和几个 Agent。</p>
+<p>几天后，当真实翻译第一次从 production backend 返回到我的手机上时，我脱口而出：</p>
+<blockquote>
+<p>“That’s great success, team!”</p>
+</blockquote>
+<p>然后我们继续做下一个 feature。</p></article></body></html>
